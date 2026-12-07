@@ -4,7 +4,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Sinai Fix | PS4 GoldHEN Multi FW</title>
+
     <link rel="stylesheet" href="../style.css">
 
     <style>
@@ -49,15 +51,21 @@
         }
 
         @media (max-width: 700px) {
-            .sinai-thanks { font-size: 22px; }
+            .sinai-thanks {
+                font-size: 22px;
+            }
         }
 
         @media (max-width: 400px) {
-            .sinai-thanks { font-size: 19px; }
+            .sinai-thanks {
+                font-size: 19px;
+            }
         }
 
         @media (max-height: 560px) {
-            .sinai-thanks { font-size: 16px; }
+            .sinai-thanks {
+                font-size: 16px;
+            }
         }
     </style>
 </head>
@@ -70,109 +78,287 @@
         Special Thanks to: <span>Hossam Alaa</span>
     </div>
 
-    <script>
-        var uaFull = navigator.userAgent;
-        var match = uaFull.match(/PlayStation 4[ /]\([\d.]+)/i);
-        var isPS4 = match !== null;
-        var fwVersion = isPS4 ? match[1] : "Unknown";
-        var fwNum = parseFloat(fwVersion);
-
-        function onScriptError() {
-            msgs.innerHTML = "Content not Found! - Clear Browser Data and Re-Install Cache ...";
-        }
-
-            if (!isPS4) {
-                function showOnlyPS4Message() {
-                    var message = document.getElementById("msgs");
-            
-                    if (message) {
-                        message.textContent =
-                            "Only for PS4 with Firmware 5.05 and 7.00 to 14.02";
-                    }
-                }
-            
-                if (document.readyState === "loading") {
-                    document.addEventListener(
-                        "DOMContentLoaded",
-                        showOnlyPS4Message
-                    );
-                } else {
-                    showOnlyPS4Message();
-                }
-            }
-            if (window.applicationCache.status == '0') {
-                if (fwNum == 5.05 || fwNum == 5.07) {
-                    window.location.replace("cache505.html");
-                } else if (fwNum >= 7.00 && fwNum <= 8.52) {
-                    window.location.replace("cache700.html");
-                } else if (fwNum >= 9.00 && fwNum <= 9.60) {
-                    window.location.replace("cache900.html");
-                } else if (fwNum >= 10.00 && fwNum <= 11.02) {
-                    window.location.replace("cachecss.html");
-                } else if (fwNum >= 11.50 && fwNum <= 14.02) {
-                    window.location.replace("cacheslopkit.html");
-                } else {
-                    document.addEventListener("DOMContentLoaded", () => {
-                        msgs.innerHTML = 'Unsupported Firmware: <span style="color:red;">' + fwVersion + '</span>';
-                    });
-                }
-            } else {
-                if (fwNum == 5.05 || fwNum == 5.07) {
-                    var script = document.createElement('script');
-                    script.src = "505/exploit.js";
-                    script.onerror = onScriptError;
-                    document.head.appendChild(script);
-                }
-                else if (fwNum >= 7.00 && fwNum <= 8.52) {
-                    var script = document.createElement('script');
-                    script.type = 'module';
-                    script.src = "700/alert.js";
-                    script.onerror = onScriptError;
-                    document.head.appendChild(script);
-                }
-                else if (fwNum >= 9.00 && fwNum <= 9.60) {
-                    var script = document.createElement('script');
-                    script.type = 'module';
-                    script.src = "900/alert.js";
-                    script.onerror = onScriptError;
-                    document.head.appendChild(script);
-                }
-                else if (fwNum >= 10.00 && fwNum <= 11.02) {
-                    var script = document.createElement('script');
-                    script.src = "css/main.js";
-                    script.onerror = onScriptError;
-                    script.onload = function () {
-                        setTimeout(function () {
-                            doJb();
-                        }, 500);
-                    };
-                    document.head.appendChild(script);
-                }
-                else if (fwNum == 11.50 || fwNum == 11.52) {
-                    var script = document.createElement('script');
-                    script.type = 'module';
-                    script.src = "slopkit/chain_lapse.js";
-                    script.onerror = onScriptError;
-                    document.head.appendChild(script);
-                }
-                else if (fwNum >= 12.00 && fwNum <= 14.02) {
-                    var script = document.createElement('script');
-                    script.type = 'module';
-                    script.src = "slopkit/jb.js";
-                    script.onerror = onScriptError;
-                    document.head.appendChild(script);
-                }
-            }
-        }
-    </script>
-
     <h1>PS4 GoldHEN Multi FW | Sinai Fix</h1>
+
     <hr>
     <br>
 
-    <h1 id="msgs" style="font-size:30px;margin-top:77px;margin-bottom:455px;">
-        Loading GoldHEN v2.4b18.14... Please Wait
+    <h1 id="msgs"
+        style="font-size:30px;margin-top:77px;margin-bottom:455px;">
+        Checking Device...
     </h1>
+
+    <script>
+    (function () {
+
+        "use strict";
+
+        // =====================================
+        // MESSAGE HANDLER
+        // =====================================
+
+        var messageElement = document.getElementById("msgs");
+
+        function setMessage(message) {
+            if (messageElement) {
+                messageElement.textContent = message;
+            }
+        }
+
+        // =====================================
+        // PS4 USER AGENT DETECTION
+        // =====================================
+
+        var userAgent = navigator.userAgent || "";
+
+        var match = userAgent.match(
+            /PlayStation 4(?:\s+|\/)\(?([0-9]+(?:\.[0-9]+)*)/i
+        );
+
+        var isPS4 = match !== null;
+
+        // Not a PS4
+        if (!isPS4) {
+
+            setMessage(
+                "Only for PS4 with Firmware 5.05 and 7.00 to 14.02"
+            );
+
+            return;
+        }
+
+        // =====================================
+        // FIRMWARE DETECTION
+        // =====================================
+
+        var fwVersion = match[1];
+        var fwNum = parseFloat(fwVersion);
+
+        // =====================================
+        // FIRMWARE SUPPORT CHECK
+        // =====================================
+
+        function isSupportedFirmware() {
+
+            return (
+                fwNum === 5.05 ||
+                fwNum === 5.07 ||
+
+                (fwNum >= 7.00 && fwNum <= 8.52) ||
+
+                (fwNum >= 9.00 && fwNum <= 9.60) ||
+
+                (fwNum >= 10.00 && fwNum <= 11.02) ||
+
+                fwNum === 11.50 ||
+                fwNum === 11.52 ||
+
+                (fwNum >= 12.00 && fwNum <= 14.02)
+            );
+        }
+
+        if (!isSupportedFirmware()) {
+
+            setMessage(
+                "Unsupported Firmware: " + fwVersion
+            );
+
+            return;
+        }
+
+        // =====================================
+        // APPLICATION CACHE CHECK
+        // =====================================
+
+        if (!window.applicationCache) {
+
+            setMessage(
+                "Application Cache is not available in this browser."
+            );
+
+            return;
+        }
+
+        var cache;
+
+        try {
+            cache = window.applicationCache;
+        } catch (error) {
+
+            setMessage(
+                "Unable to access Offline Cache."
+            );
+
+            return;
+        }
+
+        // =====================================
+        // CACHE INSTALLATION ROUTING
+        // =====================================
+
+        if (cache.status === 0) {
+
+            var cachePage = null;
+
+            if (fwNum === 5.05 || fwNum === 5.07) {
+
+                cachePage = "cache505.html";
+
+            } else if (fwNum >= 7.00 && fwNum <= 8.52) {
+
+                cachePage = "cache700.html";
+
+            } else if (fwNum >= 9.00 && fwNum <= 9.60) {
+
+                cachePage = "cache900.html";
+
+            } else if (fwNum >= 10.00 && fwNum <= 11.02) {
+
+                cachePage = "cachecss.html";
+
+            } else if (
+                fwNum === 11.50 ||
+                fwNum === 11.52 ||
+                (fwNum >= 12.00 && fwNum <= 14.02)
+            ) {
+
+                cachePage = "cacheslopkit.html";
+            }
+
+            if (cachePage !== null) {
+
+                setMessage("Redirecting to Offline Cache...");
+
+                window.location.replace(cachePage);
+
+            } else {
+
+                setMessage(
+                    "Unable to find Cache Page for Firmware " + fwVersion
+                );
+            }
+
+            return;
+        }
+
+        // =====================================
+        // SCRIPT LOADER
+        // =====================================
+
+        function loadScript(path, isModule, onLoad) {
+
+            var script = document.createElement("script");
+
+            script.src = path;
+
+            if (isModule) {
+                script.type = "module";
+            }
+
+            script.onerror = function () {
+
+                setMessage(
+                    "Content not Found! - Clear Browser Data and Re-Install Cache ..."
+                );
+
+            };
+
+            if (typeof onLoad === "function") {
+                script.onload = onLoad;
+            }
+
+            document.head.appendChild(script);
+        }
+
+        // =====================================
+        // GOLDHEN / EXPLOIT ROUTING
+        // =====================================
+
+        setMessage(
+            "Loading GoldHEN v2.4b18.14... Please Wait"
+        );
+
+        // Firmware 5.05 / 5.07
+        if (fwNum === 5.05 || fwNum === 5.07) {
+
+            loadScript(
+                "505/exploit.js",
+                false
+            );
+
+        }
+
+        // Firmware 7.00 - 8.52
+        else if (fwNum >= 7.00 && fwNum <= 8.52) {
+
+            loadScript(
+                "700/alert.js",
+                true
+            );
+
+        }
+
+        // Firmware 9.00 - 9.60
+        else if (fwNum >= 9.00 && fwNum <= 9.60) {
+
+            loadScript(
+                "900/alert.js",
+                true
+            );
+
+        }
+
+        // Firmware 10.00 - 11.02
+        else if (fwNum >= 10.00 && fwNum <= 11.02) {
+
+            loadScript(
+                "css/main.js",
+                false,
+                function () {
+
+                    setTimeout(function () {
+
+                        if (typeof window.doJb === "function") {
+
+                            window.doJb();
+
+                        } else {
+
+                            setMessage(
+                                "Exploit function not found."
+                            );
+
+                        }
+
+                    }, 500);
+
+                }
+            );
+
+        }
+
+        // Firmware 11.50 / 11.52
+        else if (fwNum === 11.50 || fwNum === 11.52) {
+
+            loadScript(
+                "slopkit/chain_lapse.js",
+                true
+            );
+
+        }
+
+        // Firmware 12.00 - 14.02
+        else if (fwNum >= 12.00 && fwNum <= 14.02) {
+
+            loadScript(
+                "slopkit/jb.js",
+                true
+            );
+
+        }
+
+    })();
+    </script>
 
 </body>
 </html>
