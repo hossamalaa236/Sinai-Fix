@@ -81,17 +81,25 @@
             msgs.innerHTML = "Content not Found! - Clear Browser Data and Re-Install Cache ...";
         }
 
-        if (!isPS4) {
-            window.addEventListener("load", function () {
-                var message = document.getElementById("msgs");
-        
-                if (message) {
-                    message.textContent =
-                        "Only for PS4 with Firmware 5.05 and 7.00 to 14.02";
+            if (!isPS4) {
+                function showOnlyPS4Message() {
+                    var message = document.getElementById("msgs");
+            
+                    if (message) {
+                        message.textContent =
+                            "Only for PS4 with Firmware 5.05 and 7.00 to 14.02";
+                    }
                 }
-            });
-        }            });
-        } else {
+            
+                if (document.readyState === "loading") {
+                    document.addEventListener(
+                        "DOMContentLoaded",
+                        showOnlyPS4Message
+                    );
+                } else {
+                    showOnlyPS4Message();
+                }
+            }
             if (window.applicationCache.status == '0') {
                 if (fwNum == 5.05 || fwNum == 5.07) {
                     window.location.replace("cache505.html");
