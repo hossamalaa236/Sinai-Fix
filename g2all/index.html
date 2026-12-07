@@ -82,9 +82,15 @@
         }
 
         if (!isPS4) {
-            document.addEventListener("DOMContentLoaded", () => {
-                msgs.innerHTML = "Only for PS4 with Firmware 5.05 and 7.00 to 14.02";
+            window.addEventListener("load", function () {
+                var message = document.getElementById("msgs");
+        
+                if (message) {
+                    message.textContent =
+                        "Only for PS4 with Firmware 5.05 and 7.00 to 14.02";
+                }
             });
+        }            });
         } else {
             if (window.applicationCache.status == '0') {
                 if (fwNum == 5.05 || fwNum == 5.07) {
