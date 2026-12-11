@@ -139,3 +139,13 @@ a {
 .btn-multi:hover {
     background-color: #daa520;
 }
+
+
+/* GG host entry button */
+.btn-gg {
+    background-color: #5b2a86;
+    border: 1px solid rgba(255,255,255,.22);
+}
+.btn-gg:hover {
+    background-color: #7b3db2;
+}

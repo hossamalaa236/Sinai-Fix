@@ -1,0 +1,12 @@
+Sinai Fix + GG integration
+===========================
+
+- Existing Sinai Fix pages and exploit files are retained.
+- New GG host is in ./gg/ and is opened from the new "قلعة الألعاب (GG Host)" button.
+- Sinai Fix desktop and mobile background images are copied into ./gg/ so the GG host is self-contained.
+- The GG host background stylesheet is ./gg/includes/css/sinai-background.css.
+- All GG firmware cache manifests include the background stylesheet and both background images.
+- All five Sinai Multi-FW manifests in ./g2all/ also include both background images.
+- Original root index, root stylesheet, pre-integration GG pages, and pre-integration cache manifests are backed up under ./backups/20261211-before-gg-background-integration/.
+- Exploit-chain source files were not rewritten or merged. Firmware support and real PS4 cache/exploit behavior still require device testing.
+- GG upstream LICENSE is retained at ./gg/LICENSE.
