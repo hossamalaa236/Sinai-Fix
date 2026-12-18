@@ -90,273 +90,100 @@
 
     <script>
     (function () {
-
         "use strict";
 
-        // =====================================
-        // MESSAGE HANDLER
-        // =====================================
-
         var messageElement = document.getElementById("msgs");
-
         function setMessage(message) {
-            if (messageElement) {
-                messageElement.textContent = message;
+            if (messageElement) messageElement.textContent = message;
+        }
+
+        var ua = navigator.userAgent || "";
+        var match = /PlayStation\s+4[\/]?\s*\(?([0-9]+)\.([0-9]+)/i.exec(ua);
+        if (!match) {
+            setMessage("Only for supported PlayStation 4 firmware.");
+            return;
+        }
+
+        var fwVersion = match[1] + "." + match[2];
+        var fwNum = Number(fwVersion);
+
+        // Exact local routing only. Unknown or unverified versions are stopped.
+        function routeForFirmware(fw) {
+            if (fw === 5.05 || fw === 5.07) {
+                return { cache: "cache505.html", script: "505/exploit.js", module: false };
             }
+            if (fw >= 7.00 && fw <= 8.52) {
+                return { cache: "cache700.html", script: "700/alert.js", module: true };
+            }
+            if (fw >= 9.00 && fw <= 9.60) {
+                return { cache: "cache900.html", script: "900/alert.js", module: true };
+            }
+            if (fw >= 10.00 && fw <= 11.02) {
+                return { cache: "cachecss.html", script: "css/main.js", module: false, css: true };
+            }
+            // Lapse family: exact versions represented by the local offset table.
+            if ([11.50, 11.52, 12.00, 12.02].indexOf(fw) !== -1) {
+                return { cache: "cacheslopkit.html", script: "slopkit/chain_lapse.js", module: true };
+            }
+            // Netctrl / Poops family.
+            if ([12.50, 12.52, 13.00].indexOf(fw) !== -1) {
+                return { cache: "cacheslopkit.html", script: "slopkit/chain_poops.js", module: true };
+            }
+            // 13.xx Relapse / 663 path represented by local offsets.
+            if ([13.02, 13.04, 13.50, 13.52].indexOf(fw) !== -1) {
+                return { cache: "cacheslopkit.html", script: "slopkit/jb.js", module: true };
+            }
+            return null;
         }
 
-        // =====================================
-        // PS4 USER AGENT DETECTION
-        // =====================================
-
-        var userAgent = navigator.userAgent || "";
-
-        var match = userAgent.match(
-            /PlayStation 4(?:\s+|\/)\(?([0-9]+(?:\.[0-9]+)*)/i
-        );
-
-        var isPS4 = match !== null;
-
-        // Not a PS4
-        if (!isPS4) {
-
-            setMessage(
-                "Only for PS4 with Firmware 5.05 and 7.00 to 14.02"
-            );
-
+        var route = routeForFirmware(fwNum);
+        if (!route) {
+            setMessage("Firmware " + fwVersion +
+                " is not enabled in this build: no verified local route is configured.");
             return;
         }
-
-        // =====================================
-        // FIRMWARE DETECTION
-        // =====================================
-
-        var fwVersion = match[1];
-        var fwNum = parseFloat(fwVersion);
-
-        // =====================================
-        // FIRMWARE SUPPORT CHECK
-        // =====================================
-
-        function isSupportedFirmware() {
-
-            return (
-                fwNum === 5.05 ||
-                fwNum === 5.07 ||
-
-                (fwNum >= 7.00 && fwNum <= 8.52) ||
-
-                (fwNum >= 9.00 && fwNum <= 9.60) ||
-
-                (fwNum >= 10.00 && fwNum <= 11.02) ||
-
-                fwNum === 11.50 ||
-                fwNum === 11.52 ||
-
-                (fwNum >= 12.00 && fwNum <= 14.02)
-            );
-        }
-
-        if (!isSupportedFirmware()) {
-
-            setMessage(
-                "Unsupported Firmware: " + fwVersion
-            );
-
-            return;
-        }
-
-        // =====================================
-        // APPLICATION CACHE CHECK
-        // =====================================
 
         if (!window.applicationCache) {
-
-            setMessage(
-                "Application Cache is not available in this browser."
-            );
-
+            setMessage("Offline cache is not available in this browser.");
             return;
         }
 
         var cache;
-
-        try {
-            cache = window.applicationCache;
-        } catch (error) {
-
-            setMessage(
-                "Unable to access Offline Cache."
-            );
-
+        try { cache = window.applicationCache; }
+        catch (e) {
+            setMessage("Unable to access offline cache.");
             return;
         }
-
-        // =====================================
-        // CACHE INSTALLATION ROUTING
-        // =====================================
 
         if (cache.status === 0) {
-
-            var cachePage = null;
-
-            if (fwNum === 5.05 || fwNum === 5.07) {
-
-                cachePage = "cache505.html";
-
-            } else if (fwNum >= 7.00 && fwNum <= 8.52) {
-
-                cachePage = "cache700.html";
-
-            } else if (fwNum >= 9.00 && fwNum <= 9.60) {
-
-                cachePage = "cache900.html";
-
-            } else if (fwNum >= 10.00 && fwNum <= 11.02) {
-
-                cachePage = "cachecss.html";
-
-            } else if (
-                fwNum === 11.50 ||
-                fwNum === 11.52 ||
-                (fwNum >= 12.00 && fwNum <= 14.02)
-            ) {
-
-                cachePage = "cacheslopkit.html";
-            }
-
-            if (cachePage !== null) {
-
-                setMessage("Redirecting to Offline Cache...");
-
-                window.location.replace(cachePage);
-
-            } else {
-
-                setMessage(
-                    "Unable to find Cache Page for Firmware " + fwVersion
-                );
-            }
-
+            setMessage("Preparing offline cache for firmware " + fwVersion + "...");
+            window.location.replace(route.cache);
             return;
         }
 
-        // =====================================
-        // SCRIPT LOADER
-        // =====================================
-
         function loadScript(path, isModule, onLoad) {
-
             var script = document.createElement("script");
-
             script.src = path;
-
-            if (isModule) {
-                script.type = "module";
-            }
-
+            if (isModule) script.type = "module";
             script.onerror = function () {
-
-                setMessage(
-                    "Content not Found! - Clear Browser Data and Re-Install Cache ..."
-                );
-
+                setMessage("Required file could not be loaded: " + path +
+                    ". Clear browser cache and reinstall offline cache.");
             };
-
-            if (typeof onLoad === "function") {
-                script.onload = onLoad;
-            }
-
+            if (typeof onLoad === "function") script.onload = onLoad;
             document.head.appendChild(script);
         }
 
-        // =====================================
-        // GOLDHEN / EXPLOIT ROUTING
-        // =====================================
-
-        setMessage(
-            "Loading GoldHEN v2.4b18.14... Please Wait"
-        );
-
-        // Firmware 5.05 / 5.07
-        if (fwNum === 5.05 || fwNum === 5.07) {
-
-            loadScript(
-                "505/exploit.js",
-                false
-            );
-
+        setMessage("Loading GoldHEN v2.4b18.13 for firmware " + fwVersion + "...");
+        if (route.css) {
+            loadScript(route.script, false, function () {
+                window.setTimeout(function () {
+                    if (typeof window.doJb === "function") window.doJb();
+                    else setMessage("Exploit entry point was not found.");
+                }, 500);
+            });
+        } else {
+            loadScript(route.script, route.module);
         }
-
-        // Firmware 7.00 - 8.52
-        else if (fwNum >= 7.00 && fwNum <= 8.52) {
-
-            loadScript(
-                "700/alert.js",
-                true
-            );
-
-        }
-
-        // Firmware 9.00 - 9.60
-        else if (fwNum >= 9.00 && fwNum <= 9.60) {
-
-            loadScript(
-                "900/alert.js",
-                true
-            );
-
-        }
-
-        // Firmware 10.00 - 11.02
-        else if (fwNum >= 10.00 && fwNum <= 11.02) {
-
-            loadScript(
-                "css/main.js",
-                false,
-                function () {
-
-                    setTimeout(function () {
-
-                        if (typeof window.doJb === "function") {
-
-                            window.doJb();
-
-                        } else {
-
-                            setMessage(
-                                "Exploit function not found."
-                            );
-
-                        }
-
-                    }, 500);
-
-                }
-            );
-
-        }
-
-        // Firmware 11.50 / 11.52
-        else if (fwNum === 11.50 || fwNum === 11.52) {
-
-            loadScript(
-                "slopkit/chain_lapse.js",
-                true
-            );
-
-        }
-
-        // Firmware 12.00 - 14.02
-        else if (fwNum >= 12.00 && fwNum <= 14.02) {
-
-            loadScript(
-                "slopkit/jb.js",
-                true
-            );
-
-        }
-
     })();
     </script>
 

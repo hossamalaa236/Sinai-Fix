@@ -1,0 +1,28 @@
+Sinai Fix Multi-FW routing safety update (2026-12-18)
+
+Changes:
+- Replaced broad 12.00-14.02 routing with explicit firmware-to-chain routing.
+- 11.50/11.52/12.00/12.02 -> chain_lapse.js.
+- 12.50/12.52/13.00 -> chain_poops.js.
+- 13.02/13.04/13.50/13.52 -> jb.js (local 13.xx/663 offsets path).
+- 14.00/14.02 and any firmware without an explicit local route are stopped with
+  a clear message instead of being sent into a generic exploit file.
+- Corrected the displayed GoldHEN version to match the included payload file:
+  goldhen_2.4b18.13.bin.
+- Aligned chain_lapse.js's core.js?v=10 module URL with mem.js to avoid creating
+  a second module instance.
+- Added the exact versioned core.js?v=10 resource to slopkit.manifest.
+- Previous versions of all changed files are preserved in:
+  backups/20261218-before-multifw-routing-fix/
+
+Not changed:
+- Exploit algorithms, kernel offsets, payload binaries, GG exploit code,
+  background images, existing original backups, and existing exploit assets.
+
+Validation:
+- Static route-to-file existence checks and JavaScript syntax checks only.
+- This is not a claim of successful PS4 execution or stability on all models.
+- 12.00/12.02, 12.50/12.52, 13.50/13.52 and other entries marked
+  UNTESTED/partially tested in ps4_offsets.js remain experimental.
+- 14.00/14.02 are intentionally not auto-run because this local host's
+  afterglow.js is explicitly marked UNTESTED and the 14.02 offsets are absent.

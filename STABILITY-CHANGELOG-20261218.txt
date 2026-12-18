@@ -1,0 +1,22 @@
+Sinai Fix + GG — conservative stability update (2026-12-18)
+
+Changes in this build:
+- GG automatic retry is OFF by default, including a one-time migration that disables an old saved ON preference.
+- Starting a manual jailbreak no longer forcibly enables automatic retry.
+- If the user explicitly enables Auto-Retry in settings, that preference is still respected.
+- Applied to both modern and legacy browser code paths.
+- Original versions of all three changed JavaScript files are preserved in:
+  backups/20261218-before-retry-safety-fix/
+
+No exploit-chain implementation, firmware offsets, payload binaries, Sinai Fix routing,
+background images, or cache manifests were modified in this update.
+
+Validation performed:
+- JavaScript syntax checks for the three modified files.
+- Archive integrity check.
+- Static file-reference and manifest checks are not equivalent to testing on a PS4.
+
+Important:
+- This is a conservative guard against repeated automatic retries; it does not prove
+  exploit compatibility or guarantee stability on every PS4 firmware/model.
+- Do not treat unsupported or untested firmware paths as verified.
