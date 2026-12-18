@@ -26,8 +26,8 @@ function _jailbreak() {
           // stop counter
           if (autoJbInterval) clearInterval(autoJbInterval);
 
-          // Make it retry until success
-          storage.session.set('autoJbRetry', true);
+          // Retry only when the user explicitly enabled Auto-Retry in settings.
+          storage.session.set('autoJbRetry', storage.getBoolean('autoJbRetry', false));
 
           // turn off auto-jailbreak for this session, so it doesn't loop forever
           // autoJbRetry will pickup on userland fail and reload
