@@ -149,3 +149,113 @@ a {
 .btn-gg:hover {
     background-color: #7b3db2;
 }
+
+
+/* Sinai Fix button refresh - responsive, consistent, controller-friendly */
+#menu {
+    width: min(96%, 760px);
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+#menu > br {
+    display: none;
+}
+
+#menu .btn,
+#menu a .btn {
+    box-sizing: border-box;
+    position: relative;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: min(100%, 245px);
+    min-height: 54px;
+    height: auto;
+    margin: 0;
+    padding: 11px 16px;
+    border: 1px solid rgba(255,255,255,.28);
+    border-radius: 12px;
+    color: #fff;
+    font-family: Arial, sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: .2px;
+    text-align: center;
+    text-shadow: 0 1px 3px rgba(0,0,0,.75);
+    box-shadow: 0 4px 12px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,255,255,.18);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform .16s ease, box-shadow .16s ease, filter .16s ease;
+}
+
+#menu .btn:hover,
+#menu a .btn:hover {
+    filter: brightness(1.18);
+    transform: translateY(-2px);
+    box-shadow: 0 7px 17px rgba(0,0,0,.48), inset 0 1px 0 rgba(255,255,255,.22);
+}
+
+#menu .btn:active,
+#menu a .btn:active {
+    transform: translateY(1px) scale(.985);
+    filter: brightness(.96);
+    box-shadow: 0 2px 6px rgba(0,0,0,.4);
+}
+
+#menu .btn:focus-visible,
+#menu a .btn:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 3px;
+}
+
+#menu .btn-multi {
+    background: linear-gradient(135deg, #d6a323, #805400);
+}
+
+#menu .btn-gg {
+    background: linear-gradient(135deg, #8750b8, #432064);
+}
+
+#menu .btn-onln {
+    background: linear-gradient(135deg, #269b48, #075126);
+}
+
+#menu .btn-toolbox {
+    background: linear-gradient(135deg, #e34a24, #84200a);
+}
+
+#menu .btn:not(.btn-multi):not(.btn-gg):not(.btn-onln):not(.btn-toolbox) {
+    background: linear-gradient(135deg, #1768a8, #07345f);
+}
+
+#menu a {
+    display: inline-flex;
+    text-decoration: none;
+}
+
+@media (max-width: 560px) {
+    #menu {
+        width: min(94%, 420px);
+        gap: 9px;
+    }
+
+    #menu .btn,
+    #menu a .btn {
+        width: 100%;
+        min-height: 52px;
+        font-size: 17px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #menu .btn,
+    #menu a .btn {
+        transition: none;
+    }
+}
