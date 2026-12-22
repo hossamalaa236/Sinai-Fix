@@ -1,5 +1,4 @@
 CACHE MANIFEST
-# Sinai background integration 2026-12-11
 # v4
 # Generated on 2026-11-21
 
@@ -90,8 +89,5 @@ CACHE:
 ../../../src/badhoist/672entrypoint.js
 ../../../src/badhoist/672kexploit.js
 
-../../../includes/css/sinai-background.css
-../../../sinai-background.jpg
-../../../sinai-background-mobile.jpg
 NETWORK:
 *

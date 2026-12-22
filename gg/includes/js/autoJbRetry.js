@@ -1,16 +1,5 @@
 // Handles automatic jailbreak retry logic and countdown timers.
 
-// One-time safety migration: disable retry inherited from older builds.
-// Users can still enable Auto-Retry explicitly in Settings.
-(function () {
-    var safetyVersion = '2026-12-18-retry-default-off';
-    if (storage.getString('autoJbRetrySafetyVersion', '') !== safetyVersion) {
-        storage.set('autoJbRetry', false);
-        storage.session.set('autoJbRetry', false);
-        storage.set('autoJbRetrySafetyVersion', safetyVersion);
-    }
-})();
-
 function setAutoJbRetry(checked) {
     storage.set('autoJbRetry', checked);
     storage.session.set('autoJbRetry', checked);
@@ -38,7 +27,7 @@ function autoJailbreak() {
     document.getElementById('autoJbTimerText').innerText = getAutoJbTimer();
 
     // Auto jailbreak retry logic
-    var autoJbRetryChecked = storage.getBoolean('autoJbRetry', false);
+    var autoJbRetryChecked = storage.getBoolean('autoJbRetry', true);
     var autoJbRetrySessionChecked = storage.session.getBoolean('autoJbRetry', false);
     if (ui.autoJbRetry) ui.autoJbRetry.checked = autoJbRetryChecked;
 
@@ -67,7 +56,7 @@ function autoJailbreak() {
 function autoJailbreakTimer(permanentJb) {
     var timer = getAutoJbTimer();
     // skip timer if timer is set to 0
-    if (timer <= 0 && storage.session.getBoolean('autoJbRetry', false)){
+    if (timer <= 0 && storage.session.getBoolean('autoJbRetry', true)){
         toggleVisibility('autoJbTempStop');
         jailbreak();
         return;

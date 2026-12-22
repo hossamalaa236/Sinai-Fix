@@ -1,5 +1,4 @@
 CACHE MANIFEST
-# Sinai background integration 2026-12-11
 # v4
 # Generated on 2026-12-05.2
 
@@ -117,8 +116,5 @@ CACHE:
 ../../../src/slopkit/rpc_worker.js
 ../../../src/slopkit/chain_lapse.js
 
-../../../includes/css/sinai-background.css
-../../../sinai-background.jpg
-../../../sinai-background-mobile.jpg
 NETWORK:
 *

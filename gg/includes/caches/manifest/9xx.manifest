@@ -1,5 +1,4 @@
 CACHE MANIFEST
-# Sinai background integration 2026-12-11
 # v2.6
 # Generated on 2026-11-21
 
@@ -145,8 +144,5 @@ CACHE:
 ../../../src/kpatches/903.bin
 ../../../src/kpatches/950.bin
 
-../../../includes/css/sinai-background.css
-../../../sinai-background.jpg
-../../../sinai-background-mobile.jpg
 NETWORK:
 *
